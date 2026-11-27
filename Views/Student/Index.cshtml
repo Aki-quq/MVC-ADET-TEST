@@ -1,0 +1,62 @@
+@model MyMvcApp.Models.Student
+
+@{
+    ViewData["Title"] = "Student Profile";
+
+    var first  = Model.FirstName?.Trim() ?? "";
+    var middle = Model.MiddleName?.Trim() ?? "";
+    var last   = Model.LastName?.Trim() ?? "";
+
+    var fullName = string.Join(" ", new[] { first, middle, last }
+                        .Where(s => !string.IsNullOrWhiteSpace(s)));
+
+    var initials = ((first.Length > 0 ? first.Substring(0, 1) : "") +
+                    (last.Length > 0 ? last.Substring(0, 1) : "")).ToUpper();
+    if (initials == "") { initials = "?"; }
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/student.css" asp-append-version="true" />
+}
+
+<section class="student-page">
+
+    <header class="student-heading">
+        <h1>@(ViewBag.KahitAnongTitle ?? "Student Profile")</h1>
+        @if (!string.IsNullOrWhiteSpace(ViewData["KahitAnoUlet"] as string))
+        {
+            <p class="student-subtitle">@ViewData["KahitAnoUlet"]</p>
+        }
+    </header>
+
+    <article class="student-card">
+        <div class="student-card__banner"></div>
+
+        <div class="student-card__body">
+            <div class="student-avatar" aria-hidden="true">@initials</div>
+
+            <h2 class="student-name">@fullName</h2>
+            <span class="student-badge">Student No. @Model.StudentNumber</span>
+
+            <dl class="student-details">
+                <div class="student-details__item">
+                    <dt>Student Number</dt>
+                    <dd>@Model.StudentNumber</dd>
+                </div>
+                <div class="student-details__item">
+                    <dt>First Name</dt>
+                    <dd>@(first == "" ? "—" : first)</dd>
+                </div>
+                <div class="student-details__item">
+                    <dt>Middle Name</dt>
+                    <dd>@(middle == "" ? "—" : middle)</dd>
+                </div>
+                <div class="student-details__item">
+                    <dt>Last Name</dt>
+                    <dd>@(last == "" ? "—" : last)</dd>
+                </div>
+            </dl>
+        </div>
+    </article>
+
+</section>
